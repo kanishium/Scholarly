@@ -1,6 +1,13 @@
 import React from 'react'
-
 const Navbar = () => {
+
+  const tocourses=()=>{
+    const element = document.getElementById("hero");
+
+    element.scrollIntoView({
+      behavior: "smooth",
+    });
+  }
   return (
     <nav className="flex items-center sticky top-0 z-100 justify-between px-8 py-3 bg-gray-100 shadow-sm">
       
@@ -9,7 +16,7 @@ const Navbar = () => {
       </h1>
 
       <ul className="flex gap-8 text-gray-700 font-medium">
-        <li className="hover:text-green-600 cursor-pointer">Courses</li>
+        <li onClick={()=>tocourses()}  className="hover:text-green-600 cursor-pointer">Courses</li>
         <li className="hover:text-green-600 cursor-pointer">Universities</li>
         <li className="hover:text-green-600 cursor-pointer">Admissions</li>
         <li className="hover:text-green-600 cursor-pointer">Resources</li>

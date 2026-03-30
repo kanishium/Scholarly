@@ -4,7 +4,7 @@ import bgImage from "../../assets/Home_page.png";
 
 const Hero = () => {
   return (
-    <div className="full p-12 bg-amber-50 max-h-screen flex">
+    <div className="full p-12 bg-amber-50  max-h-screen flex justify-between">
       <div className="w-[50%] ">
         <div className="flex text-sm gap-1 items-center text-[#006948] w-fit px-3  rounded-full bg-[#DAEBE1]">
           <div className="p-1 rounded-full bg-[#006948]"></div>
@@ -32,7 +32,7 @@ const Hero = () => {
           </div>
         </div>
       </div>
-      <div className=" relative   bg-no-repeat rounded-2xl w-[40%]" style={{ backgroundImage: `url(${bgImage})` }} >
+      <div className=" relative   bg-no-repeat rounded-2xl w-[40%] " style={{ backgroundImage: `url(${bgImage})` }} >
          {/* Popup  */}
         <div className="bg-white absolute -bottom-4 -left-4  p-4 rounded-xl shadow-md w-60">
           <div className="flex items-center gap-2 mb-3">

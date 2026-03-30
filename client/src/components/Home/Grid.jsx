@@ -1,8 +1,9 @@
-import { ArrowRight, ChevronRight, ChevronsRight, SquareArrowRightEnter } from "lucide-react";
+import { ArrowRight, ChevronRight, ChevronsRight, SquareArrowRightEnter, TrendingUp } from "lucide-react";
 import React from "react";
 import bgImage from "../../assets/Grid_image.png";
 import smallCardImage1 from "../../assets/small_card_image.png";
 import smallCardImage2 from "../../assets/small_card_img.png";
+import personImg from "../../assets/Personimg.png"
 
 const Grid = () => {
   const smallCardImages = [
@@ -22,10 +23,10 @@ const Grid = () => {
   ];
 
   return (
-    <div className="grid grid-cols-2 gap-3 grid-rows-4   min-h-[90vh] mt-10 p-10">
+    <div id="hero" className="grid grid-cols-2 gap-3 grid-rows-4 bg-gray-100  min-h-[90vh] mt-10 p-10">
       {/* Left Big Card */}
       <div
-        className="col-span-1 p-7 relative row-span-4 bg-center bg-cover bg-green-600  bg-no-repeat rounded-xl transition-all duration-400 hover:-translate-y-2 hover:shadow-xl hover:brightness-80"
+        className="col-span-1 p-7 relative row-span-4 bg-center bg-cover bg-green-600  bg-no-repeat rounded-2xl transition-all duration-400 hover:-translate-y-2 hover:shadow-xl hover:brightness-80"
         style={{ backgroundImage: `url(${bgImage})` }}
       >
         <div className="flex mt-[37%] text-sm relative z-10 gap-1 items-center text-[#006948] w-fit px-3  rounded-full bg-[#e6f1eb]">
@@ -48,30 +49,41 @@ const Grid = () => {
 
       {/* Right Top Cards */}
       <div className="col-span-1 row-span-2 w-full flex gap-2">
-        {smallCardImages.map((el) => {
+        {smallCardImages.map((el,index) => {
           const Icon=el.icon;
           return (
-            <div className="relative bg-gray-300/85 overflow-hidden rounded-xl w-[50%] flex flex-col justify-between p-5">
+            <div key={index} className="relative   overflow-hidden z-3 rounded-2xl w-[50%] flex flex-col justify-between p-5">
               <div>
+              <div className="w-full  -z-1 h-full absolute top-0 left-0 opacity-30 " style={{ backgroundImage: `url(${el.bgimg})` }} ></div>
                 <p className="text-3xl font-semibold">{el.CourseName}</p>
                 <p className="text-sm mt-3">{el.content}</p>
               </div>
               <div className="">
                 <Icon className="text-[#006948] w-8  " />
               </div>
-              <img
-                className="absolute top-0 right-0 -z-2"
+              {/* <img
+                className="absolute  top-0 right-0 -z-3"
                 src={el.bgimg}
                 alt=""
-              />
+              /> */}
             </div>
           );
         })}
       </div>
 
       {/* Bottom Wide Card */}
-      <div className="col-span-1 row-span-2 bg-gray-500 rounded-xl">
-        Bottom Card
+      <div className="col-span-1 row-span-2 w-full p-5 bg-white rounded-2xl flex items-start ">
+        <div className="">
+          <p className="text-2xl font-semibold">Executive Programs</p>
+          <p className="text-sm mt-2  ">Short-term certifications for working professionals aiming for the C-Suite.</p>
+          <div className="mt-2 text-l font-semibold text-[#006948] flex gap-1">
+            <p>Learn More</p>
+            <TrendingUp className="p-1"/>
+          </div>
+        </div>
+        <div className="w-[25%]">
+          <img className="rounded-full" src={personImg} alt="" />
+        </div>
       </div>
     </div>
   );
