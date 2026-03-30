@@ -2,7 +2,7 @@ import React from 'react'
 
 const Navbar = () => {
   return (
-    <nav className="flex items-center justify-between px-8 py-3 bg-gray-100 shadow-sm">
+    <nav className="flex items-center sticky top-0 z-100 justify-between px-8 py-3 bg-gray-100 shadow-sm">
       
       <h1 className="text-2xl font-bold text-green-700">
         Scholarly
