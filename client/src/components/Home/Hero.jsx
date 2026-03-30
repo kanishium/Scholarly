@@ -4,7 +4,7 @@ import bgImage from "../../assets/Home_page.png";
 
 const Hero = () => {
   return (
-    <div className="full p-12 bg-amber-50  max-h-screen flex justify-between">
+    <div className="full p-12 bg-gray-100  max-h-screen flex justify-between">
       <div className="w-[50%] ">
         <div className="flex text-sm gap-1 items-center text-[#006948] w-fit px-3  rounded-full bg-[#DAEBE1]">
           <div className="p-1 rounded-full bg-[#006948]"></div>

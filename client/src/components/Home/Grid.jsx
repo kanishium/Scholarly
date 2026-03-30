@@ -32,7 +32,7 @@ const Grid = () => {
         <div className="flex mt-[37%] text-sm relative z-10 gap-1 items-center text-[#006948] w-fit px-3  rounded-full bg-[#e6f1eb]">
           <p className="uppercase tracking-wide font-semibold">professional</p>
         </div>
-        <div className="absolute inset-0 rounded-xl bg-[#006948]/60"></div>
+        <div className="absolute inset-0 rounded-xl bg-[#006948]/50"></div>
         <p className="relative z-10 text-5xl mt-2 font-semibold text-white">
           Master of Business Administration
         </p>
@@ -52,9 +52,9 @@ const Grid = () => {
         {smallCardImages.map((el,index) => {
           const Icon=el.icon;
           return (
-            <div key={index} className="relative   overflow-hidden z-3 rounded-2xl w-[50%] flex flex-col justify-between p-5">
+            <div key={index} className="relative cursor-pointer transition-all duration-400 hover:-translate-y-2 hover:shadow-xl   overflow-hidden z-3 rounded-2xl w-[50%] flex flex-col justify-between p-5">
               <div>
-              <div className="w-full  -z-1 h-full absolute top-0 left-0 opacity-30 " style={{ backgroundImage: `url(${el.bgimg})` }} ></div>
+              <div className="w-full  -z-1 h-full bg-center bg-cover absolute top-0 left-0 opacity-30 " style={{ backgroundImage: `url(${el.bgimg})` }} ></div>
                 <p className="text-3xl font-semibold">{el.CourseName}</p>
                 <p className="text-sm mt-3">{el.content}</p>
               </div>
@@ -76,9 +76,9 @@ const Grid = () => {
         <div className="">
           <p className="text-2xl font-semibold">Executive Programs</p>
           <p className="text-sm mt-2  ">Short-term certifications for working professionals aiming for the C-Suite.</p>
-          <div className="mt-2 text-l font-semibold text-[#006948] flex gap-1">
+          <div className="mt-2 cursor-pointer text-l font-semibold text-[#006948] flex gap-1">
             <p>Learn More</p>
-            <TrendingUp className="p-1"/>
+            <TrendingUp className="p-1 "/>
           </div>
         </div>
         <div className="w-[25%]">
