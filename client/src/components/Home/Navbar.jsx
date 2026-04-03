@@ -1,32 +1,31 @@
+
 import React from 'react'
+import { Link, Navigate } from 'react-router-dom';
 const Navbar = () => {
 
-  const tocourses=()=>{
-    const element = document.getElementById("hero");
-
-    element.scrollIntoView({
-      behavior: "smooth",
-    });
-  }
-  const toaddmission=()=>{
-    const element = document.getElementById("addmission");
-
-    element.scrollIntoView({
-      behavior: "smooth",
-    });
-  }
   return (
     <nav className="flex items-center sticky top-0 z-100 justify-between px-8 py-3 bg-gray-100 shadow-sm">
       
       <h1 className="text-2xl font-bold text-green-700">
-        Scholarly
+        <Link to="/">Scholarly</Link>
       </h1>
 
       <ul className="flex gap-8 text-gray-700 font-medium">
-        <li onClick={()=>tocourses()}  className="hover:text-green-600 cursor-pointer">Courses</li>
-        <li className="hover:text-green-600 cursor-pointer">Universities</li>
-        <li onClick={()=>toaddmission()} className="hover:text-green-600 cursor-pointer">Admissions</li>
-        <li className="hover:text-green-600 cursor-pointer">About Us</li>
+        <li  className="hover:text-green-600 cursor-pointer">
+          <Link to="/courses">Courses</Link>
+        </li>
+        <li className="hover:text-green-600 cursor-pointer">
+          <Link to="/universities">Universities</Link>
+        </li>
+        <li className="hover:text-green-600 cursor-pointer">
+          <Link to="/compare">Compare</Link>
+        </li>
+        <li className="hover:text-green-600 cursor-pointer">
+          <Link to="/blog">Blog</Link>
+        </li>
+        <li className="hover:text-green-600 cursor-pointer">
+          <Link to="/contact">Contact Us</Link>
+        </li>
       </ul>
 
       <div className="flex items-center gap-4">

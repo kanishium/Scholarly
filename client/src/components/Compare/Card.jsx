@@ -5,7 +5,7 @@ const Card = ({el}) => {
     const Icon=el.icon;
 
   return (
-    <div className=" col-span-1 bg-white p-8 rounded-2xl transition-all duration-400 hover:-translate-y-2 hover:shadow-xl">
+    <div  className=" col-span-1 bg-white p-8 rounded-2xl transition-all duration-400 hover:-translate-y-2 hover:shadow-xl">
           <Icon className="text-[#006948] w-10 h-10 bg-green-200  rounded-lg p-2  " />
           <div className="mt-5">  
             <h1 className="text-xl font-semibold">{el.title}</h1>
