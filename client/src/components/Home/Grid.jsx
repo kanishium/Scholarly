@@ -23,16 +23,16 @@ const Grid = () => {
   ];
 
   return (
-    <div id="hero" className="grid grid-cols-2 gap-3 grid-rows-4 bg-gray-100  min-h-[90vh] mt-10 p-10">
+    <div id="hero" className="grid grid-cols-2 gap-3 grid-rows-4 bg-[#F2F8F2]  min-h-[90vh] mt-10 p-10">
       {/* Left Big Card */}
       <div
-        className="col-span-1 p-7 relative row-span-4 bg-center bg-cover bg-green-600  bg-no-repeat rounded-2xl transition-all duration-400 hover:-translate-y-2 hover:shadow-xl hover:brightness-80"
+        className="col-span-1 p-7 relative row-span-4 bg-center bg-cover bg-[#007445]  bg-no-repeat rounded-2xl transition-all duration-400 hover:-translate-y-2 hover:shadow-xl hover:brightness-80"
         style={{ backgroundImage: `url(${bgImage})` }}
       >
         <div className="flex mt-[37%] text-sm relative z-10 gap-1 items-center text-[#006948] w-fit px-3  rounded-full bg-[#e6f1eb]">
           <p className="uppercase tracking-wide font-semibold">professional</p>
         </div>
-        <div className="absolute inset-0 rounded-xl bg-[#006948]/50"></div>
+        <div className="absolute inset-0 rounded-xl bg-[#007445]/80"></div>
         <p className="relative z-10 text-5xl mt-2 font-semibold text-white">
           Master of Business Administration
         </p>
@@ -42,8 +42,8 @@ const Grid = () => {
           top-tier institutions.
         </p>
 
-        <div className="relative z-10 mt-4 bg-[#006948] flex gap-1 px-6 py-3 rounded-xl w-fit text-white font-semibold hover:cursor-pointer ">
-          Find My University <ArrowRight />
+        <div className="relative z-10 mt-4 bg-white flex gap-1 px-6 py-3 rounded-xl w-fit text-[#007445] font-semibold hover:cursor-pointer ">
+          Explore MBA <ArrowRight />
         </div>
       </div>
 

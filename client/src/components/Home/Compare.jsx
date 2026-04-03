@@ -37,7 +37,7 @@ const Compare = () => {
 
 
   return (
-    <div id="addmission" className="bg-gray-100">
+    <div id="addmission" className="bg-[#F2F8F2] ">
       <div className="flex justify-between items-end p-10 ">
         <div className="">
           <p className="text-4xl font-semibold">Compare & Decide</p>
