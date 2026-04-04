@@ -22,7 +22,7 @@ const Card = ({el}) => {
             </ul>
           </div>
           <div className="px-6 py-3 rounded-xl w-full text-center duration-200 text-[#006948] hover:bg-[#006948] hover:text-white mt-5 border-2 font-semibold hover:cursor-pointer">
-            Compare Now
+            Compare Now                 
           </div>
         </div>
   )
