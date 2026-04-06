@@ -6,7 +6,8 @@ const cors=require('cors')
 app.use(cors());
 app.use(express.json())
 
-app.get('/api/test',(req,res)=>{
+app.post('/api/contact',(req,res)=>{
+    console.log(req.body)
     res.json({message:"hey its working"})
 })
 
