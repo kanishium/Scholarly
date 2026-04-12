@@ -40,33 +40,40 @@ const navigate=useNavigate();
 const tocourse=()=>{
   navigate("/compare")
 }
-  return (
-    <div  id="addmission" className="bg-[#F2F8F2] ">
-      <div className="flex justify-between items-end p-10 ">
-        <div className="">
-          <p className="text-4xl font-semibold">Compare & Decide</p>
-          <p className="text-l w-[70%] text-[#536176]">
-            Detailed analytical comparison across 50+ parameters including fees,
-            placement, and faculty.
-          </p>
-        </div>
-        <div onClick={tocourse} className=" hover:cursor-pointer flex text-l font-semibold text-[#006948]">
-          View all Comparisons{" "}
-          <span>
-            <ArrowUpRightIcon />
-          </span>
-        </div>
-      </div>
-      <div className="grid grid-cols-3 gap-6 p-10 ">
-        {
-            cardsData.map((el)=>{
-                return(
-                    <Card key={el.id} el={el} />
-                )
-            })
-        }
-      </div>
+  return (<div id="addmission" className="bg-[#F2F8F2]">
+
+  {/* TOP SECTION */}
+  <div className="flex flex-col md:flex-row justify-between md:items-end gap-6 px-4 sm:px-8 md:px-10 py-8">
+
+    <div className="text-center md:text-left">
+      <p className="text-2xl sm:text-3xl md:text-4xl font-semibold">
+        Compare & Decide
+      </p>
+
+      <p className="text-sm sm:text-base w-full md:w-[70%] text-[#536176] mt-2 mx-auto md:mx-0">
+        Detailed analytical comparison across 50+ parameters including fees,
+        placement, and faculty.
+      </p>
     </div>
+
+    <div
+      onClick={tocourse}
+      className="hover:cursor-pointer flex items-center justify-center md:justify-end gap-1 text-sm sm:text-base font-semibold text-[#006948]"
+    >
+      View all Comparisons
+      <ArrowUpRightIcon />
+    </div>
+
+  </div>
+
+  {/* CARDS GRID */}
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-4 sm:px-8 md:px-10 pb-10">
+    {cardsData.map((el) => {
+      return <Card key={el.id} el={el} />;
+    })}
+  </div>
+
+</div>
   );
 };
 

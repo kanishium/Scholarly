@@ -1,5 +1,6 @@
 import { CircleCheck, Scale } from 'lucide-react'
 import React from 'react'
+import { Link } from 'react-router-dom';
 
 const Card = ({el}) => {
     const Icon=el.icon;
@@ -21,9 +22,9 @@ const Card = ({el}) => {
               </li>
             </ul>
           </div>
-          <div className="px-6 py-3 rounded-xl w-full text-center duration-200 text-[#006948] hover:bg-[#006948] hover:text-white mt-5 border-2 font-semibold hover:cursor-pointer">
+          <Link to={"/courses"} className="flex items-center justify-center py-3 rounded-xl w-full text-center duration-200 text-[#006948] hover:bg-[#006948] hover:text-white mt-5 border-2 font-semibold hover:cursor-pointer">
             Compare Now                 
-          </div>
+          </Link>
         </div>
   )
 }

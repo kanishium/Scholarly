@@ -12,7 +12,7 @@ const Footer = () => {
         {/* Heading */}
         <div className="text-center mb-12">
           <h2 className="text-3xl font-semibold mb-2">
-            How EduConnect Works
+            How Scholarly Works
           </h2>
           <p className="text-gray-400">
             Get matched to the right college in 4 simple steps
@@ -65,7 +65,7 @@ const Footer = () => {
           
           {/* Brand */}
           <div>
-            <h2 className="text-xl font-semibold mb-4">EduConnect</h2>
+            <h2 className="text-xl font-semibold mb-4">Scholarly</h2>
             <p className="text-gray-400 text-sm">
               India's trusted platform for college discovery. We connect students
               to partner institutions with real, verified data on admissions,
