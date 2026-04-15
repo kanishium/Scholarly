@@ -62,7 +62,7 @@ const [typeFilter, setTypeFilter] = useState("All");
       location: "Chandigarh, Punjab · Private University",
 
     state: "Punjab",
-    type: "Private",
+    type: "Government",
       avg: "₹7.8L",
       placement: "93%",
       rating: "4.4",
@@ -82,9 +82,14 @@ const [typeFilter, setTypeFilter] = useState("All");
     },
   ];
   const filteredColleges = colleges.filter((c) => {
-    if (selectedState === "All States") return true;
-    return c.state === selectedState;
-  });
+  const stateMatch =
+    selectedState === "All States" || c.state === selectedState;
+
+  const typeMatch =
+    typeFilter === "All" || c.type === typeFilter;
+
+  return stateMatch && typeMatch;
+});
   
   return (
     <>
@@ -115,16 +120,15 @@ const [typeFilter, setTypeFilter] = useState("All");
 
           {/* Right dropdowns */}
           <div className="flex gap-3">
-            <select className="border rounded-md px-3 py-1 text-sm">
-              <option>Sort: Top Rated</option>
-              <option>Sort: Placement</option>
-            </select>
-
-            <select className="border rounded-md px-3 py-1 text-sm">
-              <option>Type: All</option>
-              <option>Private</option>
-              <option>Government</option>
-            </select>
+            <select
+  value={typeFilter}
+  onChange={(e) => setTypeFilter(e.target.value)}
+  className="border rounded-md px-3 py-1 text-sm"
+>
+  <option value="All">Type: All</option>
+  <option value="Private">Private</option>
+  <option value="Government">Government</option>
+</select>
           </div>
         </div>
 
