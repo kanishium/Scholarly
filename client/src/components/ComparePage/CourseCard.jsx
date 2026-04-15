@@ -1,50 +1,80 @@
-import React from "react";
+import { BookOpen, Clock, GraduationCap } from "lucide-react";
 
-const CourseCard = ({ course }) => {
+function CourseCard({ course }) {
   return (
-    <div className="bg-white p-5 rounded-xl shadow-sm mb-4 flex justify-between items-center border">
+    <div className="flex justify-between items-center mb-4 bg-white  rounded-2xl p-5 shadow-lg hover:shadow-md transition-all">
 
-      {/* LEFT SIDE */}
-      <div>
-        <h2 className="text-lg font-semibold mb-2">
-          {course.title}
-        </h2>
+      {/* LEFT SECTION */}
+      <div className="flex items-start gap-4">
 
-        {/* DETAILS */}
-        <div className="text-sm text-gray-500 flex gap-4 mb-2">
-          <span>⏱ {course.duration}</span>
-          <span>🎓 {course.degree}</span>
-          <span>📘 {course.exam}</span>
+        {/* Icon */}
+        <div className="bg-green-100 p-3 rounded-xl">
+          <GraduationCap className="w-6 h-6 text-green-700" />
         </div>
 
-        {/* TAGS */}
-        <div className="flex gap-2 flex-wrap">
-          {course.tags?.map((tag, index) => (
-            <span
-              key={index}
-              className="text-xs px-2 py-1 rounded-md bg-gray-100"
-            >
-              {tag}
+        {/* Content */}
+        <div>
+          {/* Title */}
+          <h2 className="text-lg font-semibold text-gray-800">
+            {course.title}
+          </h2>
+
+          {/* Info Row */}
+          <div className="flex gap-4 text-sm text-gray-500 mt-1">
+
+            <span className="flex items-center gap-1">
+              <Clock className="w-4 h-4" />
+              {course.duration}
             </span>
-          ))}
+
+            <span className="flex items-center gap-1">
+              <GraduationCap className="w-4 h-4" />
+              UG Degree
+            </span>
+
+            <span className="flex items-center gap-1">
+              <BookOpen className="w-4 h-4" />
+              JEE / State CET
+            </span>
+
+          </div>
+
+          {/* Tags */}
+          <div className="flex gap-2 mt-2 flex-wrap">
+            <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-md">
+              Most Popular
+            </span>
+            <span className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-md">
+              {course.stream}
+            </span>
+            <span className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-md">
+              {course.fees}
+            </span>
+          </div>
         </div>
       </div>
 
-      {/* RIGHT SIDE */}
-      <div className="text-right">
-        <p className="text-green-600 text-xl font-bold">
-          {course.colleges}
-        </p>
-        <p className="text-sm text-gray-500 mb-2">
-          colleges available
-        </p>
+      {/* RIGHT SECTION */}
+      <div className="text-right flex flex-col items-end gap-3">
 
-        <button className="bg-green-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-green-700">
+        {/* Colleges Count */}
+        <div>
+          <p className="text-green-700 text-xl font-semibold">
+            {course.colleges}
+          </p>
+          <p className="text-xs text-gray-500">
+            colleges available
+          </p>
+        </div>
+
+        {/* Button */}
+        <button className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition">
           Explore Colleges
         </button>
+
       </div>
     </div>
   );
-};
+}
 
 export default CourseCard;

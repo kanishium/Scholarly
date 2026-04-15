@@ -1,15 +1,18 @@
 import React, { useState } from 'react'
+import axios from "axios";
 import Navbar from '../components/Home/Navbar'
 import Divider from '../components/Home/Divider'
 import UniversityCard from '../components/Universities/UniversityCard'
 import Filter from '../components/Universities/Filter'
+import { useNavigate } from 'react-router-dom'
+import { useEffect } from 'react';
 
 const Universities = () => {
 
-const [selectedState, setSelectedState] = useState("All States");
-const [sortOption, setSortOption] = useState("Top Rated");
-const [typeFilter, setTypeFilter] = useState("All");
-  
+  const [selectedState, setSelectedState] = useState("All States");
+  const [sortOption, setSortOption] = useState("Top Rated");
+  const [typeFilter, setTypeFilter] = useState("All");
+
   const filters = [
     "All States",
     "Delhi NCR",
@@ -20,77 +23,60 @@ const [typeFilter, setTypeFilter] = useState("All");
     "Rajasthan",
   ];
 
-  const colleges = [
-    {
-      short: "VIT",
-      name: "VIT Vellore",
-      location: "Vellore, Tamil Nadu · Private University",
-      state: "Tamil Nadu",
-    type: "Private",
-      avg: "₹8.2L",
-      placement: "94%",
-      rating: "4.6",
-      courses: ["B.Tech", "MBA", "MCA", "M.Tech"]
-    },
-    {
-      short: "SRM",
-      name: "SRM Institute of Technology",
-      location: "Chennai, Tamil Nadu · Deemed University",
-      state: "Tamil Nadu",
-    type: "Private",
+ const [colleges, setColleges] = useState([]);
+ useEffect(() => {
+  const fetchColleges = async () => {
+    try {
+      const res = await axios.get("http://localhost:5000/api/colleges");
+      setColleges(res.data);
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
-      avg: "₹7.1L",
-      placement: "91%",
-      rating: "4.3",
-      courses: ["B.Tech", "BCA", "MBA"]
-    },
-    {
-      short: "AMY",
-      name: "Amity University Noida",
-      location: "Noida, Uttar Pradesh · Private University",
+  fetchColleges();
+}, []);
+  const [selectedColleges, setSelectedColleges] = useState([]);
+  const handleSelect = (college) => {
+    setSelectedColleges((prev) => {
 
-    state: "Uttar Pradesh",
-    type: "Private",
-      avg: "₹6.5L",
-      placement: "87%",
-      rating: "4.1",
-      courses: ["MBA", "BBA", "LLB", "B.Tech"]
-    },
-    {
-      short: "CHA",
-      name: "Chandigarh University",
-      location: "Chandigarh, Punjab · Private University",
+      // remove if already selected
+      if (prev.find(c => c.short === college.short)) {
+        return prev.filter(c => c.short !== college.short);
+      }
 
-    state: "Punjab",
-    type: "Government",
-      avg: "₹7.8L",
-      placement: "93%",
-      rating: "4.4",
-      courses: ["B.Tech", "MBA", "B.Com"]
-    },
-    {
-      short: "LPU",
-      name: "Lovely Professional University",
-      location: "Phagwara, Punjab · Private University",
+      // limit to 4
+      if (prev.length >= 4) {
+        alert("You can select max 4 colleges");
+        return prev;
+      }
 
-    state: "Punjab",
-    type: "Private",
-      avg: "₹5.9L",
-      placement: "88%",
-      rating: "4.2",
-      courses: ["B.Tech", "BCA", "B.Sc"]
-    },
-  ];
+      return [...prev, college];
+    });
+  };
+
   const filteredColleges = colleges.filter((c) => {
-  const stateMatch =
-    selectedState === "All States" || c.state === selectedState;
+    const stateMatch =
+      selectedState === "All States" || c.state === selectedState;
 
-  const typeMatch =
-    typeFilter === "All" || c.type === typeFilter;
+    const typeMatch =
+      typeFilter === "All" || c.type === typeFilter;
 
-  return stateMatch && typeMatch;
-});
-  
+    return stateMatch && typeMatch;
+  });
+  const navigate = useNavigate();
+
+const goToCompare = () => {
+  if (selectedColleges.length < 2) {
+    alert("Select at least 2 colleges");
+    return;
+  }
+
+  navigate("/compare", {
+    state: { selectedColleges }
+  });
+};
+
   return (
     <>
       <Navbar />
@@ -113,30 +99,45 @@ const [typeFilter, setTypeFilter] = useState("All");
           {/* Left filters */}
           <div className="flex flex-wrap gap-3">
             {filters.map((f, i) => (
-              <Filter key={i}  f={f} selectedState={selectedState}
-  setSelectedState={setSelectedState} />
+              <Filter key={i} f={f} selectedState={selectedState}
+                setSelectedState={setSelectedState} />
             ))}
           </div>
 
           {/* Right dropdowns */}
           <div className="flex gap-3">
             <select
-  value={typeFilter}
-  onChange={(e) => setTypeFilter(e.target.value)}
-  className="border rounded-md px-3 py-1 text-sm"
->
-  <option value="All">Type: All</option>
-  <option value="Private">Private</option>
-  <option value="Government">Government</option>
-</select>
+              value={typeFilter}
+              onChange={(e) => setTypeFilter(e.target.value)}
+              className="border rounded-md px-3 py-1 text-sm"
+            >
+              <option value="All">Type: All</option>
+              <option value="Private">Private</option>
+              <option value="Government">Government</option>
+            </select>
           </div>
         </div>
+        {selectedColleges.length > 0 && (
+          <div className="px-6 md:px-16 mb-4 flex justify-end">
+            <button
+              onClick={goToCompare}
+              className="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700"
+            >
+              Compare ({selectedColleges.length})
+            </button>
+          </div>
+        )}
 
         {/* CARDS */}
         <div className="px-6 md:px-16 pb-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
           {filteredColleges.map((c, i) => (
-            <UniversityCard key={i} c={c}  />
+            <UniversityCard
+              key={i}
+              c={c}
+              handleSelect={handleSelect}
+              selectedColleges={selectedColleges}
+            />
           ))}
         </div>
       </div>

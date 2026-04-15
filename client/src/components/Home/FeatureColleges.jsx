@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, LocateIcon, MapPin, StarIcon } from 'lucide-react';
 import React from 'react'
 import { Link } from 'react-router-dom';
 
@@ -68,11 +68,8 @@ const FeatureColleges = () => {
                     >
 
                         {/* Top */}
-                        <div className="bg-green-200 rounded-t-2xl p-8 text-center relative">
-                            <span className="absolute top-3 right-3 bg-green-600 text-white text-xs px-2 py-1 rounded-md">
-                                NAAC
-                            </span>
-                            <h3 className="text-2xl font-bold text-green-900">
+                        <div className="bg-green-700 rounded-t-2xl p-8 text-center relative">
+                            <h3 className="text-3xl font-bold text-green-900">
                                 {college.name}
                             </h3>
                         </div>
@@ -81,8 +78,8 @@ const FeatureColleges = () => {
                         <div className="p-6 mt-1 space-y-3">
                             <div>
                                 <h4 className="font-semibold">{college.fullName}</h4>
-                                <p className="text-sm text-gray-500">
-                                    📍 {college.location}
+                                <p className="text-sm flex gap-2 text-gray-500">
+                                    <MapPin/> {college.location}
                                 </p>
                             </div>
 
@@ -102,8 +99,8 @@ const FeatureColleges = () => {
 
                         {/* Footer */}
                         <div className="flex justify-between items-center px-5 mt-5 pb-5">
-                            <p className="text-sm text-gray-600">
-                                ⭐ {college.rating} ({college.reviews} reviews)
+                            <p className="text-sm text-gray-600 flex gap-2">
+                                <StarIcon className='text-yellow-400'/> {college.rating} ({college.reviews} reviews)
                             </p>
 
                             <Link to={"/universities"} className="border border-green-600 text-green-700 px-3 py-1 rounded-lg text-sm hover:bg-green-600 hover:text-white transition">

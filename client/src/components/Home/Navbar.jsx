@@ -20,10 +20,13 @@ const Navbar = () => {
         <li><Link to="/contact" className="hover:text-green-600">Contact Us</Link></li>
       </ul>
 
-      <div className="hidden md:block">
-        <button className="bg-[#006948] text-white px-4 py-2 rounded-md hover:bg-green-700">
+      <div className="hidden space-x-2 md:block">
+        <Link to={"/collegeform"}  className="bg-[#006948] text-white px-4 py-2 rounded-md hover:bg-green-700">
+          As a College
+        </Link>
+        <Link to={"/courses"}  className="bg-[#006948] text-white px-4 py-2 rounded-md hover:bg-green-700">
           Get Started
-        </button>
+        </Link>
       </div>
 
       <div className="md:hidden">
