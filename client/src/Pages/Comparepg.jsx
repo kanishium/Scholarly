@@ -23,7 +23,7 @@ const Comparepg = () => {
 
           {/* Breadcrumb */}
           <p className="text-sm text-gray-500 mb-2">
-            Home / Compare / B.Tech CSE
+            Home / Compare
           </p>
 
           {/* Title */}
@@ -48,7 +48,7 @@ const Comparepg = () => {
 
         {/* Breadcrumb */}
         <p className="text-sm text-gray-500 mb-2">
-          Home / Compare / B.Tech CSE
+          Home / Compare 
         </p>
 
         {/* Title */}

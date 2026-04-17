@@ -4,6 +4,7 @@ import bgImage from "../../assets/Grid_image.png";
 import smallCardImage1 from "../../assets/small_card_image.png";
 import smallCardImage2 from "../../assets/small_card_img.png";
 import personImg from "../../assets/Personimg.png"
+import { Link, useNavigate } from "react-router-dom";
 
 const Grid = () => {
   const smallCardImages = [
@@ -19,9 +20,36 @@ const Grid = () => {
       content: "Master Computer Applications with industry focus.",
       bgimg: smallCardImage2,
       icon : SquareArrowRightEnter
-    },
+    },{
+  CourseName: "B.Tech",
+  content: "Build a strong foundation in engineering with top-ranked universities and modern labs.",
+  bgimg: smallCardImage2,
+  icon: ChevronsRight
+},
+{
+  CourseName: "BBA",
+  content: "Kickstart your business career with practical learning and industry exposure.",
+  bgimg: smallCardImage1,
+  icon: SquareArrowRightEnter
+},
+{
+  CourseName: "M.Tech",
+  content: "Advance your technical expertise with specialization in emerging technologies.",
+  bgimg: smallCardImage2,
+  icon: ChevronsRight
+},
+{
+  CourseName: "BCA",
+  content: "Learn programming, software development, and IT fundamentals for a tech-driven career.",
+  bgimg: smallCardImage1,
+  icon: SquareArrowRightEnter
+}
   ];
+const navigate = useNavigate();
 
+const toCourses = () => {
+  navigate("/courses");
+};
   return (<div
   id="hero"
   className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#F2F8F2] min-h-[90vh] mt-10 px-4 sm:px-8 md:px-10 py-8"
@@ -46,19 +74,19 @@ const Grid = () => {
       top-tier institutions.
     </p>
 
-    <div className="relative z-10 mt-4 bg-white flex gap-1 px-5 py-2 sm:px-6 sm:py-3 rounded-xl w-fit text-[#007445] font-semibold hover:cursor-pointer">
+    <Link to={"/courses"} className="relative z-10 mt-4 bg-white flex gap-1 px-5 py-2 sm:px-6 sm:py-3 rounded-xl w-fit text-[#007445] font-semibold hover:cursor-pointer">
       Explore MBA <ArrowRight />
-    </div>
+    </Link>
   </div>
 
   {/* Right Top Cards */}
-  <div className="col-span-1 flex flex-col sm:flex-row gap-3">
+  <div className=" grid  grid-cols-2 gap-3 ">
     {smallCardImages.map((el, index) => {
       const Icon = el.icon;
       return (
-        <div
+        <div onClick={()=>toCourses()}
           key={index}
-          className="relative cursor-pointer transition-all duration-400 hover:-translate-y-2 hover:shadow-xl overflow-hidden z-3 rounded-2xl w-full sm:w-[50%] flex flex-col justify-between p-5 min-h-[180px]"
+          className="relative cursor-pointer transition-all duration-400 hover:-translate-y-2 hover:shadow-xl overflow-hidden z-3 rounded-2xl w-full  flex flex-col justify-between p-5 min-h-[180px]"
         >
           <div>
             <div
@@ -80,9 +108,6 @@ const Grid = () => {
       );
     })}
   </div>
-
-  {/* Bottom Wide Card */}
-  
 </div>
   );
 };

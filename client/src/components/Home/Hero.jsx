@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowRight, Zap } from "lucide-react";
 import bgImage from "../../assets/Home_page.png";
+import { Link } from "react-router-dom";
 
 const Hero = () => {
   return (<div className="full px-4 sm:px-8 md:px-12 py-8 bg-[#F2F8F2] flex flex-col md:flex-row justify-between items-center md:items-start gap-10">
@@ -34,13 +35,13 @@ const Hero = () => {
 
     <div className="flex  sm:flex-row gap-4 mt-6 justify-center md:justify-start">
 
-      <div className="bg-[#006948] flex gap-1 px-6 py-3 rounded-xl w-fit text-white font-semibold hover:cursor-pointer">
+      <Link to={"/universities"} className="bg-[#006948] flex gap-1 px-6 py-3 rounded-xl w-fit text-white font-semibold hover:cursor-pointer">
         Find My University <ArrowRight />
-      </div>
+      </Link>
 
-      <div className="flex gap-1 px-6 py-3 rounded-xl w-fit text-[#006948] border-2 font-semibold hover:cursor-pointer">
+      <Link to={"/contact"} className="flex gap-1 px-6 py-3 rounded-xl w-fit text-[#006948] border-2 font-semibold hover:cursor-pointer">
         Speak to expert
-      </div>
+      </Link>
 
     </div>
   </div>
