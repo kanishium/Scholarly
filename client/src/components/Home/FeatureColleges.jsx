@@ -69,7 +69,7 @@ const FeatureColleges = () => {
 
                         {/* Top */}
                         <div className="bg-green-700 rounded-t-2xl p-8 text-center relative">
-                            <h3 className="text-3xl font-bold text-green-900">
+                            <h3 className="text-3xl font-bold text-white">
                                 {college.name}
                             </h3>
                         </div>
