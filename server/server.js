@@ -37,6 +37,40 @@ app.post("/api/colleges", async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+//delete
+app.delete("/api/colleges/:id", async (req, res) => {
+  try {
+    await College.findByIdAndDelete(req.params.id);
+    res.json({ message: "Deleted ✅" });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// UPDATE
+app.put("/api/colleges/:id", async (req, res) => {
+  try {
+    const updated = await College.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true }
+    );
+    res.json(updated);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+
+//fetching the college
+app.get("/api/colleges/:id", async (req, res) => {
+  try {
+    const college = await College.findById(req.params.id);
+    res.json(college);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
 
 app.listen(5000,()=>{
     console.log("server running")

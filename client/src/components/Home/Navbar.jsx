@@ -13,6 +13,7 @@ const Navbar = () => {
         <Link to="/">Scholarly</Link>
       </h1>
       <ul className="hidden md:flex gap-8 text-gray-700 font-medium">
+        <li><Link to="/" className="hover:text-green-600">Home</Link></li>
         <li><Link to="/courses" className="hover:text-green-600">Courses</Link></li>
         <li><Link to="/universities" className="hover:text-green-600">Universities</Link></li>
         <li><Link to="/compare" className="hover:text-green-600">Compare</Link></li>
@@ -21,9 +22,6 @@ const Navbar = () => {
       </ul>
 
       <div className="hidden space-x-2 md:block">
-        <Link to={"/collegeform"}  className="bg-[#006948] text-white px-4 py-2 rounded-md hover:bg-green-700">
-          As a College
-        </Link>
         <Link to={"/courses"}  className="bg-[#006948] text-white px-4 py-2 rounded-md hover:bg-green-700">
           Get Started
         </Link>
