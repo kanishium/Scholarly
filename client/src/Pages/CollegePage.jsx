@@ -12,7 +12,7 @@ const CollegePage = () => {
     <div className="bg-gray-50 min-h-screen">
       
       <CollegeHeader college={college} />
-      <CollegeTabs />
+      {/* <CollegeTabs /> */}
 
       {/* Sections */}
       <div className="px-6 md:px-16 py-8 space-y-16">
@@ -23,7 +23,6 @@ const CollegePage = () => {
         <section id="fees"><h2>Fees</h2></section>
         <section id="placements"><h2>Placements</h2></section>
         <section id="reviews"><h2>Reviews</h2></section>
-
       </div>
     </div>
   );

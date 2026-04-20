@@ -1,22 +1,64 @@
+import React, { useEffect, useState } from 'react'
+import axios from "axios";
 function FilterBar({ filters, setFilters }) {
+    const [colleges, setColleges] = useState([]);
+    const getStream = (course) => {
+        if (course.includes("Tech")) return "Engineering";
+        if (course.includes("MBA") || course.includes("BBA")) return "Management";
+        if (course.includes("Medical") || course.includes("MBBS")) return "Medical";
+        if (course.includes("LLB")) return "Law";
+        return "General";
+    };
 
-    const streams = [
-        { name: "Engineering", count: 148 },
-        { name: "Management", count: 96 },
-        { name: "Medical", count: 62 },
-        { name: "Law", count: 44 },
-        { name: "Design", count: 38 },
-        { name: "Arts & Humanities", count: 55 },
-    ];
+    const streamCounts = {};
 
-    const durations = [
-        { name: "4 Years", count: 98 },
-        { name: "3 Years", count: 74 },
-        { name: "2 Years (PG)", count: 52 },
-        { name: "5 Years", count: 18 },
-    ];
+    colleges.forEach(college => {
+        college.courses.forEach(course => {
+            const stream = getStream(course);
+            streamCounts[stream] = (streamCounts[stream] || 0) + 1;
+        });
+    });
 
-    // 🔥 handle checkbox toggle
+    const streams = Object.entries(streamCounts).map(([name, count]) => ({
+        name,
+        count
+    }));
+
+    const getDuration = (course) => {
+        if (course.includes("B.Tech")) return "4 Years";
+        if (course.includes("MBA")) return "2 Years";
+        if (course.includes("BBA")) return "3 Years";
+        return "3 Years";
+    };
+
+    const durationCounts = {};
+
+    colleges.forEach(college => {
+        college.courses.forEach(course => {
+            const duration = getDuration(course);
+            durationCounts[duration] = (durationCounts[duration] || 0) + 1;
+        });
+    });
+
+    const durations = Object.entries(durationCounts).map(([name, count]) => ({
+        name,
+        count
+    }));
+
+    useEffect(() => {
+        const fetchColleges = async () => {
+            try {
+                const res = await axios.get("http://localhost:5000/api/colleges");
+                setColleges(res.data);
+            } catch (err) {
+                console.log(err);
+            }
+        };
+
+        fetchColleges();
+    }, []);
+
+    // handle checkbox toggle
     const handleChange = (type, value) => {
         setFilters((prev) => {
             const alreadySelected = prev[type].includes(value);
