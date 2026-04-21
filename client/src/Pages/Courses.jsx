@@ -8,60 +8,68 @@ import axios from "axios";
 const Courses = () => {
 
   const [courses, setCourses] = useState([]);
-
-  useEffect(() => {
-  const fetchColleges = async () => {
-    const res = await axios.get("http://localhost:5000/api/colleges");
-
-    const colleges = res.data;
-    const courseMap = {};
-
-    colleges.forEach(college => {
-      college.courses.forEach(course => {
-
-        if (!courseMap[course]) {
-          courseMap[course] = {
-            id: course,
-            title: course,
-            stream: getStream(course),   // helper
-            duration: getDuration(course), // helper
-            fees: "N/A",
-            colleges: 0
-          };
-        }
-
-        courseMap[course].colleges += 1;
-      });
-    });
-
-    setCourses(Object.values(courseMap));
-  };
-
-  fetchColleges();
-}, []);
-
-const getStream = (course) => {
-  if (course.includes("Tech") || course.includes("B.Tech")) return "Engineering";
-  if (course.includes("MBA") || course.includes("BBA")) return "Management";
-  if (course.includes("Medical") || course.includes("MBBS")) return "Medical";
-  if (course.includes("LLB")) return "Law";
-  return "General";
-};
-
-const getDuration = (course) => {
-  if (course.includes("B.Tech")) return "4 Years";
-  if (course.includes("MBA")) return "2 Years";
-  if (course.includes("BBA")) return "3 Years";
-  return "3 Years";
-};
-  const [searchTerm, setSearchTerm] = useState("");
-
   const [filters, setFilters] = useState({
     stream: [],
     duration: [],
     fees: []
   });
-  const [filteredCourses, setFilteredCourses] = useState(courses);
+  const [filteredCourses, setFilteredCourses] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
+
+  useEffect(() => {
+    const fetchColleges = async () => {
+      const res = await axios.get("http://localhost:5000/api/colleges");
+      console.log("API DATA:", res.data);
+      const colleges = res.data;
+      const courseMap = {};
+      const formatTitle = (str) =>
+        str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+      colleges.forEach(college => {
+        if (!college.courses) return;
+        college.courses.forEach(course => {
+          const key = course.name.trim().toLowerCase();
+
+          if (!courseMap[key]) {
+            courseMap[key] = {
+              id: key,
+              title: formatTitle(course.name),
+              stream: getStream(course.name),
+              duration: course.duration || getDuration(course.name),
+              fees: course.fees || "N/A",
+              colleges: 0
+            };
+          }
+
+          courseMap[key].colleges += 1;
+        });
+      });
+
+      setCourses(Object.values(courseMap));
+      // console.log("Courses:", Object.values(courseMap)); // 🔥 YOU FORGOT THIS
+    };
+
+    fetchColleges();
+  }, []);
+
+  const getStream = (course) => {
+    const c = course.toLowerCase();
+
+    if (c.includes("tech") || c.includes("engineering")) return "Engineering";
+    if (c.includes("mba") || c.includes("bba") || c.includes("management")) return "Management";
+    if (c.includes("mbbs") || c.includes("medical") || c.includes("nursing")) return "Medical";
+    if (c.includes("law") || c.includes("llb")) return "Law";
+    if (c.includes("design")) return "Design";
+
+    return "General";
+  };
+
+  const getDuration = (course) => {
+    if (course.includes("B.Tech")) return "4 Years";
+    if (course.includes("MBA")) return "2 Years";
+    if (course.includes("BBA")) return "3 Years";
+    return "3 Years";
+  };
+
 
   useEffect(() => {
     let temp = [...courses];
@@ -86,33 +94,34 @@ const getDuration = (course) => {
     }
 
     setFilteredCourses(temp);
+    // console.log("Filtered:", filteredCourses);
 
-  }, [filters, searchTerm,courses]);
+  }, [filters, searchTerm, courses]);
 
 
   return (
     <>
       <Navbar />
       <div className="bg-gradient-to-r from-green-800 to-green-500 text-white px-10 py-12">
-      
-      <p className="text-sm text-green-200 mb-3">
-        Home / Courses
-      </p>
 
-      <h1 className="text-4xl font-bold mb-3">
-        All Courses
-      </h1>
+        <p className="text-sm text-green-200 mb-3">
+          Home / Courses
+        </p>
 
-      <p className="text-green-100 max-w-2xl">
-        Browse courses available across our 500+ partner colleges. 
-        Filter by stream, location, or fees.
-      </p>
+        <h1 className="text-4xl font-bold mb-3">
+          All Courses
+        </h1>
 
-    </div>
+        <p className="text-green-100 max-w-2xl">
+          Browse courses available across our 500+ partner colleges.
+          Filter by stream, location, or fees.
+        </p>
+
+      </div>
       <div className="flex p-10">
 
         <div className="">
-          <FilterBar filters={filters} setFilters={setFilters}/>
+          <FilterBar filters={filters} setFilters={setFilters} courses={courses} />
         </div>
 
         <div className="w-3/4 p-4">
@@ -144,5 +153,4 @@ const getDuration = (course) => {
     </>
   )
 }
-
 export default Courses

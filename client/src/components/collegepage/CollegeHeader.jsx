@@ -19,7 +19,6 @@ function CollegeHeader({ college }) {
 
       {/* Right */}
       <div className="text-right">
-        <p className="text-green-600 font-semibold">⭐ {college.rating}</p>
         <button className="mt-2 bg-green-600 text-white px-4 py-2 rounded-lg">
           Apply Now
         </button>

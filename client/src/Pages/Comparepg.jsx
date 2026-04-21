@@ -9,11 +9,34 @@ const Comparepg = () => {
   const location = useLocation();
   const selectedColleges = location.state?.selectedColleges || [];
   const parameters = [
-    { label: "Avg. Package", key: "avg" },
-    { label: "Placement Rate", key: "placement" },
-    { label: "Student Rating", key: "rating" },
-    { label: "State", key: "state" },
-    { label: "Type", key: "type" }
+    {
+      label: "NIRF Ranking",
+      getValue: (c) => c.ranking?.nirf || "N/A",
+    },
+    {
+      label: "Average Fees",
+      getValue: (c) => c.fees?.avg || "N/A",
+    },
+    {
+      label: "Average Package",
+      getValue: (c) => c.placements?.average || "N/A",
+    },
+    {
+      label: "Campus Size",
+      getValue: (c) => c.campusSize || "N/A", // if added
+    },
+    {
+      label: "Student Rating",
+      getValue: (c) => c.rating || "N/A",
+    },
+    {
+      label: "State",
+      getValue: (c) => c.state || "N/A",
+    },
+    {
+      label: "Type",
+      getValue: (c) => c.type || "N/A",
+    }
   ];
   if (selectedColleges.length === 0) {
     return (
@@ -48,7 +71,7 @@ const Comparepg = () => {
 
         {/* Breadcrumb */}
         <p className="text-sm text-gray-500 mb-2">
-          Home / Compare 
+          Home / Compare
         </p>
 
         {/* Title */}
@@ -93,22 +116,22 @@ const Comparepg = () => {
         </div>
 
       </div>
-      <div className="p-6">
+      <div className="px-6 md:px-16 pb-12">
 
-        <div className="bg-white rounded-2xl overflow-hidden shadow">
+        <div className="bg-white rounded-2xl shadow overflow-hidden">
 
           {/* HEADER */}
           <div
-            className="grid bg-[#0F172A] text-white font-semibold"
+            className="grid bg-[#0F172A] text-white"
             style={{
-              gridTemplateColumns: `200px repeat(${selectedColleges.length}, 1fr)`
+              gridTemplateColumns: `220px repeat(${selectedColleges.length}, 1fr)`
             }}
           >
-            <div className="p-4">Parameter</div>
+            <div className="p-4 font-semibold">Parameter</div>
 
             {selectedColleges.map((c, i) => (
               <div key={i} className="p-4 text-center">
-                {c.name}
+                <h3 className="font-semibold">{c.short}</h3>
               </div>
             ))}
           </div>
@@ -117,24 +140,30 @@ const Comparepg = () => {
           {parameters.map((param, i) => (
             <div
               key={i}
-              className="grid border-t text-sm"
+              className="grid border-t items-center"
               style={{
-                gridTemplateColumns: `200px repeat(${selectedColleges.length}, 1fr)`
+                gridTemplateColumns: `220px repeat(${selectedColleges.length}, 1fr)`
               }}
             >
 
               {/* LEFT LABEL */}
-              <div className="p-4 bg-gray-100 font-medium">
+              <div className="p-4 bg-gray-50 font-medium">
                 {param.label}
               </div>
 
               {/* VALUES */}
-              {selectedColleges.map((c, j) => (
-                <div key={j} className="p-4 text-center">
-                  {c[param.key]}
-                </div>
-              ))}
+              {selectedColleges.map((c, j) => {
+                const value = param.getValue(c);
 
+                return (
+                  <div
+                    key={j}
+                    className="p-4 text-center font-medium text-gray-700"
+                  >
+                    {value}
+                  </div>
+                );
+              })}
             </div>
           ))}
 
