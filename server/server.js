@@ -19,6 +19,9 @@ mongoose.connect(process.env.MONGO_URI)
 app.use(cors());
 app.use(express.json())
 
+app.get("/", (req, res) => {
+  res.send("Backend is running");
+});
 
 app.post('/api/contact',(req,res)=>{
     console.log(req.body)
