@@ -9,10 +9,9 @@ function AdminLayout() {
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    logout();
-    navigate("/");
-  };
-
+  localStorage.removeItem("adminToken");
+  navigate("/admin-login");
+};
   return (
     <div className="min-h-screen bg-gray-50 lg:flex">
       {sidebarOpen && (

@@ -21,6 +21,9 @@ import AddBlog from "./components/Blog/AddBlog";
 import EditBlog from "./components/Blog/EditBlog";
 import AllBlog from "./components/Admin/AllBlog";
 import ProtectedRoute from "./components/Auth/ProtectedRoute";
+import AdminLogin from "./components/Admin/AdminLogin";
+import AdminProtectedRoute from "./components/Admin/AdminProtectedRoute";
+import BlogCard from "./components/Blog/BlogCard";
 
 const App = () => {
   return (
@@ -33,6 +36,7 @@ const App = () => {
 
       <Route path="/universities" element={<Universities />} />
       <Route path="/blog" element={<Blog />} />
+
       <Route path="/contact" element={<Contact />} />
 
       <Route
@@ -53,7 +57,16 @@ const App = () => {
         }
       />
 
-      <Route path="/admin" element={<AdminLayout />}>
+      <Route path="/admin-login" element={<AdminLogin />} />
+
+      <Route
+        path="/admin"
+        element={
+          <AdminProtectedRoute>
+            <AdminLayout />
+          </AdminProtectedRoute>
+        }
+      >
         <Route index element={<AdminDashboard />} />
         <Route path="colleges" element={<AllColleges />} />
         <Route path="colleges/add" element={<CollegeForm />} />

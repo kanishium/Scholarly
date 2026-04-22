@@ -235,6 +235,22 @@ app.post("/api/auth/login", async (req, res) => {
   }
 });
 
+//admin
+app.post("/api/admin/login", (req, res) => {
+  const { email, password } = req.body;
+
+  const adminEmail = process.env.ADMIN_EMAIL ;
+  const adminPassword = process.env.ADMIN_PASSWORD ;
+
+  if (email === adminEmail && password === adminPassword) {
+    return res.json({
+      message: "Admin login successful",
+      adminToken: "admin_logged_in",
+    });
+  }
+
+  res.status(401).json({ message: "Invalid admin credentials" });
+});
 
 
 app.listen(5000,()=>{
