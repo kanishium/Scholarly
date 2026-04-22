@@ -21,6 +21,7 @@ import {
   FileCheck2,
   Trophy,
 } from "lucide-react";
+import Navbar from "../components/Home/Navbar";
 
 
 const CollegePage = () => {
@@ -49,6 +50,8 @@ const CollegePage = () => {
 
   if (!college) return <p>Loading...</p>;
   return (
+    <>
+    <Navbar/>
     <div className="min-h-screen bg-gradient-to-b from-green-50 via-white to-gray-50">
   <CollegeHeader college={college} />
 
@@ -131,7 +134,7 @@ const CollegePage = () => {
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {college.images.map((image, i) => (
               <img
-                key={i}
+              key={i}
                 src={image}
                 alt={`${college.name || "College"} campus ${i + 1}`}
                 className="h-56 w-full rounded-lg object-cover shadow-sm"
@@ -188,7 +191,7 @@ const CollegePage = () => {
           {college.courses?.length ? (
             college.courses.map((course, i) => (
               <div
-                key={i}
+              key={i}
                 className="rounded-lg border border-gray-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-green-200 hover:shadow-md"
               >
                 <div className="mb-3 flex items-start justify-between gap-4">
@@ -374,6 +377,7 @@ const CollegePage = () => {
   </main>
 </div>
 
+                    </>
   );
 };
 

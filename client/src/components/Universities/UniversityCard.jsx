@@ -1,5 +1,6 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom';
+import { isLoggedIn } from "../../utils/auth";
 import {
   MapPin,
   Star,
@@ -15,6 +16,21 @@ const UniversityCard = ({ c, handleSelect, selectedColleges }) => {
 
   const isSelected = selectedColleges.find(col => col.short === c.short);
   const navigate = useNavigate();
+
+  const handleViewProfile = (college) => {
+  if (!isLoggedIn()) {
+    navigate("/login", {
+      state: {
+        redirectTo: `/college/${college.short}`,
+        college,
+      },
+    });
+    return;
+  }
+
+  navigate(`/college/${college.short}`, { state: college });
+};
+
   return (
     <div className="group overflow-hidden rounded-lg border border-gray-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-green-200 hover:shadow-xl">
       <div className="relative flex h-[208px] flex-col justify-between bg-gradient-to-br from-green-600 via-green-700 to-slate-950 p-8 text-white">
@@ -102,7 +118,7 @@ const UniversityCard = ({ c, handleSelect, selectedColleges }) => {
 
         <div className="flex flex-col gap-3 sm:flex-row">
           <button
-            onClick={() => navigate(`/college/${c.short}`, { state: c })}
+            onClick={() => handleViewProfile(c)}
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-green-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
           >
             View Profile
@@ -112,8 +128,8 @@ const UniversityCard = ({ c, handleSelect, selectedColleges }) => {
           <button
             onClick={() => handleSelect(c)}
             className={`inline-flex items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 ${isSelected
-                ? "border-green-600 bg-green-600 text-white"
-                : "border-green-600 text-green-700 hover:bg-green-50"
+              ? "border-green-600 bg-green-600 text-white"
+              : "border-green-600 text-green-700 hover:bg-green-50"
               }`}
           >
             {isSelected ? (

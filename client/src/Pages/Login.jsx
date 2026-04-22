@@ -1,0 +1,189 @@
+import React, { useState } from "react";
+import axios from "axios";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Eye, EyeOff, Lock, LogIn, Mail } from "lucide-react";
+import { saveAuth } from "../utils/auth";
+
+const Login = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const redirectTo = location.state?.redirectTo || "/";
+  const college = location.state?.college;
+
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    setError("");
+  };
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+
+    try {
+      const res = await axios.post(
+        "http://localhost:5000/api/auth/login",
+        formData
+      );
+
+      saveAuth(res.data.token, res.data.user);
+
+      navigate(redirectTo, {
+        state: college,
+        replace: true,
+      });
+    } catch (error) {
+      setError(
+        error.response?.data?.message || "Login failed. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-gray-50 px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto flex min-h-[calc(100vh-64px)] max-w-6xl items-center justify-center">
+        <div className="grid w-full overflow-hidden rounded-lg border border-green-100 bg-white shadow-sm lg:grid-cols-[1fr_0.9fr]">
+          <div className="hidden bg-gradient-to-br from-green-700 via-green-800 to-slate-950 p-10 text-white lg:flex lg:flex-col lg:justify-between">
+            <div>
+              <Link to="/" className="text-2xl font-black">
+                Scholarly
+              </Link>
+
+              <h1 className="mt-14 text-4xl font-bold leading-tight">
+                Login to unlock college details.
+              </h1>
+
+              <p className="mt-4 max-w-md text-sm leading-6 text-green-50">
+                Continue exploring courses freely, and sign in when you want to
+                view detailed college profiles, compare colleges, and save your
+                choices.
+              </p>
+            </div>
+
+            <div className="rounded-lg bg-white/10 p-5">
+              <p className="text-sm leading-6 text-green-50">
+                Your account helps us keep your college exploration organized
+                across courses, profiles, and comparisons.
+              </p>
+            </div>
+          </div>
+
+          <div className="p-6 sm:p-8 lg:p-10">
+            <div className="mb-8">
+              <Link to="/" className="text-2xl font-black text-green-700 lg:hidden">
+                Scholarly
+              </Link>
+
+              <span className="mt-6 inline-flex rounded-full bg-green-100 px-3 py-1 text-sm font-semibold text-green-700 lg:mt-0">
+                Welcome back
+              </span>
+
+              <h2 className="mt-4 text-3xl font-bold text-gray-950">
+                Login to your account
+              </h2>
+
+              <p className="mt-2 text-sm leading-6 text-gray-600">
+                Enter your details to continue to Scholarly.
+              </p>
+            </div>
+
+            <form onSubmit={handleLogin} className="space-y-5">
+              <div>
+                <label className="mb-2 block text-sm font-semibold text-gray-700">
+                  Email address
+                </label>
+
+                <div className="flex items-center gap-3 rounded-lg border border-gray-300 px-3 py-3 focus-within:border-green-500 focus-within:ring-2 focus-within:ring-green-100">
+                  <Mail size={18} className="text-green-700" />
+                  <input
+                    required
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="you@example.com"
+                    className="w-full bg-transparent text-sm outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-2 block text-sm font-semibold text-gray-700">
+                  Password
+                </label>
+
+                <div className="flex items-center gap-3 rounded-lg border border-gray-300 px-3 py-3 focus-within:border-green-500 focus-within:ring-2 focus-within:ring-green-100">
+                  <Lock size={18} className="text-green-700" />
+
+                  <input
+                    required
+                    type={showPassword ? "text" : "password"}
+                    name="password"
+                    value={formData.password}
+                    onChange={handleChange}
+                    placeholder="Enter your password"
+                    className="w-full bg-transparent text-sm outline-none"
+                  />
+
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    className="text-gray-500 hover:text-green-700"
+                  >
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
+              </div>
+
+              {error && (
+                <p className="rounded-lg bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">
+                  {error}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-green-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-gray-400"
+              >
+                <LogIn size={18} />
+                {loading ? "Logging in..." : "Login"}
+              </button>
+            </form>
+
+            <p className="mt-6 text-center text-sm text-gray-600">
+              Do not have an account?{" "}
+              <Link
+                to="/signup"
+                state={{ redirectTo, college }}
+                className="font-bold text-green-700 hover:text-green-800"
+              >
+                Create one
+              </Link>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Login;

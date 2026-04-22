@@ -5,7 +5,6 @@ const Sidebar = () => {
     const menu = [
     { name: "Dashboard", path: "/admin" },
     { name: "Colleges", path: "/admin/colleges" },
-    { name: "Courses", path: "/admin/courses" },
     { name: "Blog", path: "/admin/blog" }
   ];
   return (
