@@ -49,7 +49,7 @@ const AddBlog = () => {
           .filter(Boolean),
       };
 
-      await axios.post("http://localhost:5000/api/blogs", payload);
+      await axios.post(`${import.meta.env.VITE_BACKEND_URI}api/blogs`, payload);
 
       setMessage("Blog added successfully.");
 

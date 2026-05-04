@@ -19,7 +19,7 @@ const AllColleges = () => {
 
   const fetchColleges = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/colleges");
+      const res = await axios.get(`${import.meta.env.VITE_BACKEND_URI}api/colleges`);
       setColleges(res.data);
     } catch (error) {
       console.error("Failed to fetch colleges:", error);
@@ -36,7 +36,7 @@ const AllColleges = () => {
     if (!window.confirm("Delete this college?")) return;
 
     try {
-      await axios.delete(`http://localhost:5000/api/colleges/${id}`);
+      await axios.delete(`${import.meta.env.VITE_BACKEND_URI}api/colleges/${id}`);
       fetchColleges();
     } catch (error) {
       console.error("Failed to delete college:", error);

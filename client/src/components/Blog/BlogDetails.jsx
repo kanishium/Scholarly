@@ -18,7 +18,7 @@ const BlogDetails = () => {
       if (location.state) return;
 
       try {
-        const res = await axios.get(`http://localhost:5000/api/blogs/${slug}`);
+        const res = await axios.get(`${import.meta.env.VITE_BACKEND_URI}api/blogs/${slug}`);
         setBlog(res.data);
       } catch (error) {
         console.error("Failed to fetch blog:", error);

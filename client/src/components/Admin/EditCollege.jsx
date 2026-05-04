@@ -52,7 +52,7 @@ function EditCollege() {
   useEffect(() => {
     const fetchCollege = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/colleges/${id}`);
+        const res = await axios.get(`${import.meta.env.VITE_BACKEND_URI}api/colleges/${id}`);
 
         setFormData({
           ...res.data,
@@ -151,7 +151,7 @@ function EditCollege() {
     setSaving(true);
 
     try {
-      await axios.put(`http://localhost:5000/api/colleges/${id}`, {
+      await axios.put(`${import.meta.env.VITE_BACKEND_URI}api/colleges/${id}`, {
         ...formData,
         campusSize: formData.campusSize ? Number(formData.campusSize) : "",
       });

@@ -109,7 +109,7 @@ function CollegeForm() {
       }
     };
 
-    await axios.post("http://localhost:5000/api/colleges", finalData);
+    await axios.post(`${import.meta.env.VITE_BACKEND_URI}api/colleges`, finalData);
   };
 
   return (

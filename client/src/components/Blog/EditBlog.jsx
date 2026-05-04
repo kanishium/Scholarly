@@ -33,7 +33,7 @@ const EditBlog = () => {
   useEffect(() => {
     const fetchBlog = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/blogs/id/${id}`);
+        const res = await axios.get(`${import.meta.env.VITE_BACKEND_URI}api/blogs/id/${id}`);
         const blog = res.data;
 
         setFormData({
@@ -79,7 +79,7 @@ const EditBlog = () => {
           .filter(Boolean),
       };
 
-      await axios.put(`http://localhost:5000/api/blogs/${id}`, payload);
+      await axios.put(`${import.meta.env.VITE_BACKEND_URI}api/blogs/${id}`, payload);
 
       navigate("/all-blogs");
     } catch (error) {

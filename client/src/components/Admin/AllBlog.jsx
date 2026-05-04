@@ -20,7 +20,7 @@ const AllBlog = () => {
 
   const fetchBlogs = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/blogs");
+      const res = await axios.get(`${import.meta.env.VITE_BACKEND_URI}api/blogs`);
       setBlogs(res.data);
     } catch (error) {
       console.error("Failed to fetch blogs:", error);
@@ -41,7 +41,7 @@ const AllBlog = () => {
     if (!confirmDelete) return;
 
     try {
-      await axios.delete(`http://localhost:5000/api/blogs/${id}`);
+      await axios.delete(`${import.meta.env.VITE_BACKEND_URI}api/blogs/${id}`);
       setBlogs((prev) => prev.filter((blog) => blog._id !== id));
     } catch (error) {
       console.error("Failed to delete blog:", error);

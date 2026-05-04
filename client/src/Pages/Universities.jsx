@@ -27,7 +27,7 @@ const Universities = () => {
  useEffect(() => {
   const fetchColleges = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/colleges");
+      const res = await axios.get(`${import.meta.env.VITE_BACKEND_URI}api/colleges`);
       setColleges(res.data);
     } catch (err) {
       console.log(err);
