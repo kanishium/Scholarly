@@ -68,7 +68,7 @@ const FeatureColleges = () => {
                     >
 
                         {/* Top */}
-                        <div className="bg-green-700 rounded-t-2xl p-8 text-center relative">
+                        <div className="bg-[#006948] rounded-t-2xl p-8 text-center relative">
                             <h3 className="text-3xl font-bold text-white">
                                 {college.name}
                             </h3>
@@ -103,7 +103,7 @@ const FeatureColleges = () => {
                                 <StarIcon className='text-yellow-400'/> {college.rating} ({college.reviews} reviews)
                             </p>
 
-                            <Link to={"/universities"} className="border border-green-600 text-green-700 px-3 py-1 rounded-lg text-sm hover:bg-green-600 hover:text-white transition">
+                            <Link to={"/universities"} className="border border-green-600 text-green-700 px-3 py-1 rounded-lg text-sm hover:bg-[#006948] hover:text-white transition">
                                 View Profile
                             </Link>
                         </div>

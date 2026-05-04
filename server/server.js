@@ -1,4 +1,5 @@
 const express=require('express')
+const nodemailer = require("nodemailer");
 const mongoose = require("mongoose");
 const College = require("./models/College");
 const Blog = require("./models/Blog");
@@ -6,7 +7,13 @@ const User = require("./models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 require("dotenv").config();
-
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
+  },
+});
 const app=express();
 const cors=require('cors')
 
@@ -23,10 +30,69 @@ app.get("/", (req, res) => {
   res.send("Backend is running");
 });
 
-app.post('/api/contact',(req,res)=>{
-    console.log(req.body)
-    res.json({message:"hey its working"})
-})
+app.post("/api/contact", async (req, res) => {
+  try {
+    const {
+      firstName,
+      lastName,
+      email,
+      phone,
+      course,
+      city,
+      message,
+    } = req.body;
+     console.log("EMAIL_USER:", process.env.EMAIL_USER);
+    console.log("CONTACT_RECEIVER:", process.env.CONTACT_RECEIVER);
+    console.log("Student email:", email);
+    console.log("Request body:", req.body);
+    const fullName = `${firstName} ${lastName}`.trim();
+
+    const adminMailOptions = {
+      from: process.env.EMAIL_USER,
+      to: process.env.CONTACT_RECEIVER,
+      subject: `New Contact Form Submission from ${fullName}`,
+      html: `
+        <h2>New Student Enquiry</h2>
+        <p><strong>Name:</strong> ${fullName}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Phone:</strong> ${phone}</p>
+        <p><strong>Course Interested In:</strong> ${course}</p>
+        <p><strong>Preferred City:</strong> ${city}</p>
+        <p><strong>Message:</strong> ${message || "No message provided"}</p>
+      `,
+    };
+
+    const userMailOptions = {
+      from: process.env.EMAIL_USER,
+      to: email,
+      subject: "We received your enquiry - Scholarly",
+      html: `
+        <h2>Thank you for contacting Scholarly</h2>
+        <p>Hi ${fullName},</p>
+        <p>We have received your enquiry. Our team will contact you within 24 hours.</p>
+        <h3>Your submitted details:</h3>
+        <p><strong>Name:</strong> ${fullName}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Phone:</strong> ${phone}</p>
+        <p><strong>Course Interested In:</strong> ${course}</p>
+        <p><strong>Preferred City:</strong> ${city}</p>
+        <p><strong>Message:</strong> ${message || "No message provided"}</p>
+        <br />
+        <p>Regards,</p>
+        <p>Scholarly Team</p>
+      `,
+    };
+
+    await transporter.sendMail(adminMailOptions);
+    await transporter.sendMail(userMailOptions);
+
+    res.status(200).json({ message: "Form submitted and emails sent successfully" });
+  } catch (error) {
+    console.error("Contact email error:", error);
+    res.status(500).json({ message: "Failed to send email" });
+  }
+});
+
 
 app.get("/api/colleges", async (req, res) => {
   try {
@@ -250,6 +316,20 @@ app.post("/api/admin/login", (req, res) => {
   }
 
   res.status(401).json({ message: "Invalid admin credentials" });
+});
+
+app.get("/api/blogs/:slug", async (req, res) => {
+  try {
+    const blog = await Blog.findOne({ slug: req.params.slug });
+
+    if (!blog) {
+      return res.status(404).json({ message: "Blog not found" });
+    }
+
+    res.json(blog);
+  } catch (error) {
+    res.status(500).json({ message: "Failed to fetch blog", error });
+  }
 });
 
 

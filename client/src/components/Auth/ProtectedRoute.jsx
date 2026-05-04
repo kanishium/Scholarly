@@ -8,7 +8,10 @@ const ProtectedRoute = ({ children }) => {
     return (
       <Navigate
         to="/login"
-        state={{ redirectTo: location.pathname }}
+        state={{
+          redirectTo: location.pathname,
+          college: location.state || null,
+        }}
         replace
       />
     );

@@ -25,30 +25,45 @@ import Navbar from "../components/Home/Navbar";
 
 
 const CollegePage = () => {
-  const location = useLocation();
   const { short } = useParams();
+  const location = useLocation();
 
-  const [college, setCollege] = useState(location.state || null);
+  const [college, setCollege] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
-    // 🔥 If user refreshes page → fetch from backend
-    if (!college) {
-      const fetchCollege = async () => {
-        try {
-          const res = await axios.get(
-            `http://localhost:5000/api/colleges/${short}`
-          );
-          setCollege(res.data);
-        } catch (err) {
-          console.log(err);
-        }
-      };
+    const loadCollege = async () => {
+      setLoading(true);
+      setNotFound(false);
 
-      fetchCollege();
-    }
-  }, [short, college]);
+      if (location.state) {
+        setCollege(location.state);
+        setLoading(false);
+        return;
+      }
 
-  if (!college) return <p>Loading...</p>;
+      try {
+        const res = await axios.get(`http://localhost:5000/api/colleges/${short}`);
+        setCollege(res.data);
+      } catch (error) {
+        console.error("Failed to fetch college:", error);
+        setNotFound(true);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadCollege();
+  }, [short, location.state]);
+
+  if (loading) {
+    return <p>Loading...</p>;
+  }
+
+  if (notFound || !college) {
+    return <p>College not found</p>;
+  }
   return (
     <>
     <Navbar/>

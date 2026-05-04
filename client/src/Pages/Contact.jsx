@@ -1,6 +1,15 @@
-import React, { useState } from 'react'
-import Navbar from '../components/Home/Navbar'
-import Divider from '../components/Home/Divider'
+import React, { useState } from "react";
+import Navbar from "../components/Home/Navbar";
+import Divider from "../components/Home/Divider";
+import {
+  Mail,
+  MapPin,
+  MessageSquare,
+  Phone,
+  Send,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 
 const Contact = () => {
   const handleSubmit = async (e) => {
@@ -16,8 +25,7 @@ const Contact = () => {
       });
 
       const data = await res.json();
-      alert("Form Submitted Successfully")
-
+      alert("Form Submitted Successfully");
     } catch (error) {
       console.error(error);
       alert("Something went wrong");
@@ -31,201 +39,268 @@ const Contact = () => {
     phone: "",
     course: "",
     city: "",
-    message: ""
+    message: "",
   });
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
+
+  const inputClass =
+    "w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100";
+
   return (
     <>
       <Navbar />
-      <div className="min-h-screen bg-gray-50 flex flex-col md:flex-row">
 
-        <div className="w-full md:w-2/3 p-8 md:p-16">
+      <main className="min-h-screen bg-gradient-to-b from-green-50 via-white to-gray-50">
+        <section className="px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-8 rounded-lg border border-green-100 bg-white p-6 shadow-sm md:p-8">
+              <p className="mb-3 text-sm font-medium text-gray-500">
+                Home / Contact
+              </p>
 
-          <p className="text-sm text-gray-500 mb-4">Home / Contact</p>
+              <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+                <div>
+                  <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-green-100 px-3 py-1 text-sm font-semibold text-green-700">
+                    <ShieldCheck size={16} />
+                    Free Counselling Support
+                  </span>
 
-          <h1 className="text-4xl font-bold mb-4">Talk to an Expert</h1>
-          <p className="text-gray-600 mb-8">
-            Have questions about admissions, courses, or colleges? Fill out the form and our team will get back to you within 24 hours — completely free.
-          </p>
+                  <h1 className="text-3xl font-bold leading-tight text-gray-950 md:text-5xl">
+                    Talk to an Expert
+                  </h1>
 
-          {/* FORM */}
-          <form onSubmit={handleSubmit} className="space-y-6">
+                  <p className="mt-4 max-w-3xl text-sm leading-7 text-gray-600 md:text-base">
+                    Have questions about admissions, courses, or colleges? Fill
+                    out the form and our team will get back to you within 24
+                    hours with practical guidance tailored to your interests.
+                  </p>
+                </div>
 
-            <div className="flex flex-col md:flex-row gap-4">
-              <div className="w-full">
-                <label className="block text-sm font-medium mb-1">First Name</label>
-                <input
-                  required
-                  type="text"
-                  name="firstName"
-                  value={formData.firstName}
-                  onChange={handleChange}
-                  className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
-                />
-              </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="rounded-lg bg-green-50 p-4">
+                    <p className="text-sm text-gray-500">Response Time</p>
+                    <p className="mt-1 text-2xl font-bold text-green-700">
+                      24 hrs
+                    </p>
+                  </div>
 
-              <div className="w-full">
-                <label className="block text-sm font-medium mb-1">Last Name</label>
-                <input
-                required
-                  type="text"
-                  name="lastName"
-                  value={formData.lastName}
-                  onChange={handleChange}
-                  className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium mb-1">Email Address</label>
-              <input
-              required
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium mb-1">Phone Number</label>
-              <input
-              required
-                type="text"
-                name="phone"
-                value={formData.phone}
-                onChange={handleChange}
-                className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
-              />
-            </div>
-
-            <div className="flex flex-col md:flex-row gap-4">
-
-              <div className="w-full">
-                <label className="block text-sm font-medium mb-1">
-                  Course Interested In
-                </label>
-                <select
-                required
-                  name="course"
-                  value={formData.course}
-                  onChange={handleChange}
-                  className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
-                >
-                  <option value="">Select Course</option>
-                  <option value="B.Tech — Computer Science">B.Tech — Computer Science</option>
-                  <option value="BBA">BBA</option>
-                  <option value="MBA">MBA</option>
-                </select>
-              </div>
-
-              <div className="w-full">
-                <label className="block text-sm font-medium mb-1">
-                  Preferred City
-                </label>
-                <select
-                required
-                  name="city"
-                  value={formData.city}
-                  onChange={handleChange}
-                  className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
-                >
-                  <option value="">Select City</option>
-                  <option value="Delhi NCR">Delhi NCR</option>
-                  <option value="Noida">Noida</option>
-                  <option value="Gurgaon">Gurgaon</option>
-                </select>
+                  <div className="rounded-lg bg-gray-50 p-4">
+                    <p className="text-sm text-gray-500">Partner Colleges</p>
+                    <p className="mt-1 text-2xl font-bold text-gray-950">
+                      500+
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div>
-              <label className="block text-sm font-medium mb-1">
-                Your Message (optional)
-              </label>
-              <textarea
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                rows="4"
-                placeholder="I'm looking for B.Tech CSE colleges..."
-                className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
-              />
-            </div>
+            <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+              <section className="rounded-lg border border-green-100 bg-white p-5 shadow-sm md:p-8">
+                <div className="mb-6">
+                  <h2 className="text-2xl font-bold text-gray-950">
+                    Student Enquiry Form
+                  </h2>
+                  <p className="mt-2 text-sm leading-6 text-gray-500">
+                    Share your details and preferences so we can guide you
+                    toward the right colleges and courses.
+                  </p>
+                </div>
 
-            <button
-              type="submit"
-              className="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition"
-            >
-              Send Message →
-            </button>
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <div>
+                      <label className="mb-2 block text-sm font-semibold text-gray-700">
+                        First Name
+                      </label>
+                      <input
+                        required
+                        type="text"
+                        name="firstName"
+                        placeholder="First Name"
+                        value={formData.firstName}
+                        onChange={handleChange}
+                        className={inputClass}
+                      />
+                    </div>
 
-            <p className="text-xs text-gray-500 mt-4">
-              By submitting you agree to our Privacy Policy. We never share your data without consent.
-            </p>
-          </form>
-        </div>
+                    <div>
+                      <label className="mb-2 block text-sm font-semibold text-gray-700">
+                        Last Name
+                      </label>
+                      <input
+                        required
+                        type="text"
+                        name="lastName"
+                        placeholder="Last Name"
+                        value={formData.lastName}
+                        onChange={handleChange}
+                        className={inputClass}
+                      />
+                    </div>
+                  </div>
 
-        <div className="w-full md:w-1/3 bg-green-700 text-white p-8 md:p-12 flex flex-col justify-between">
+                  <div>
+                    <label className="mb-2 block text-sm font-semibold text-gray-700">
+                      Email Address
+                    </label>
+                    <input
+                      required
+                      type="email"
+                      name="email"
+                      placeholder="you@gmail.com"
+                      value={formData.email}
+                      onChange={handleChange}
+                      className={inputClass}
+                    />
+                  </div>
 
-          <div>
-            <h2 className="text-2xl font-semibold mb-4">
-              We're here to help
-            </h2>
-            <p className="text-sm mb-8">
-              Our admission counsellors are available Mon–Sat, 9AM to 7PM. No fee. No pressure.
-            </p>
+                  <div>
+                    <label className="mb-2 block text-sm font-semibold text-gray-700">
+                      Phone Number
+                    </label>
+                    <input
+                      required
+                      type="text"
+                      name="phone"
+                      placeholder="+91 99999 99999"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      className={inputClass}
+                    />
+                  </div>
 
-            <div className="space-y-6 text-sm">
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <div>
+                      <label className="mb-2 block text-sm font-semibold text-gray-700">
+                        Course Interested In
+                      </label>
+                      <select
+                        required
+                        name="course"
+                        value={formData.course}
+                        onChange={handleChange}
+                        className={inputClass}
+                      >
+                        <option value="">Select Course</option>
+                        <option value="B.Tech — Computer Science">
+                          B.Tech — Computer Science
+                        </option>
+                        <option value="BBA">BBA</option>
+                        <option value="MBA">MBA</option>
+                      </select>
+                    </div>
 
-              <div>
-                <p className="font-semibold">EMAIL US</p>
-                <p>hello@educonnect.in</p>
-                <p>admissions@educonnect.in</p>
-              </div>
+                    <div>
+                      <label className="mb-2 block text-sm font-semibold text-gray-700">
+                        Preferred City
+                      </label>
+                      <select
+                        required
+                        name="city"
+                        value={formData.city}
+                        onChange={handleChange}
+                        className={inputClass}
+                      >
+                        <option value="">Select City</option>
+                        <option value="Delhi NCR">Delhi NCR</option>
+                        <option value="Noida">Noida</option>
+                        <option value="Gurgaon">Gurgaon</option>
+                      </select>
+                    </div>
+                  </div>
 
-              <div>
-                <p className="font-semibold">CALL US</p>
-                <p>+91 98765 43210</p>
-                <p>Mon–Sat, 9AM – 7PM</p>
-              </div>
+                  <div>
+                    <label className="mb-2 block text-sm font-semibold text-gray-700">
+                      Your Message (optional)
+                    </label>
+                    <textarea
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      rows="5"
+                      placeholder="I'm looking for B.Tech CSE colleges..."
+                      className={`${inputClass} resize-none`}
+                    />
+                  </div>
 
-              <div>
-                <p className="font-semibold">VISIT US</p>
-                <p>Block A, Sector 63</p>
-                <p>Noida, Uttar Pradesh 201301</p>
-              </div>
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <button
+                      type="submit"
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-green-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-700"
+                    >
+                      <Send size={17} />
+                      Send Message
+                    </button>
 
-              <div>
-                <p className="font-semibold">WHATSAPP</p>
-                <p>+91 98765 43210</p>
-                <p>Quick replies within 1 hour</p>
-              </div>
+                    <p className="text-xs leading-5 text-gray-500 sm:max-w-sm sm:text-right">
+                      By submitting, you agree to our Privacy Policy. We never
+                      share your data without consent.
+                    </p>
+                  </div>
+                </form>
+              </section>
+
+              <aside className="space-y-6">
+                <section className="overflow-hidden rounded-lg bg-gradient-to-br from-green-700 via-green-800 to-slate-950 p-6 text-white shadow-sm md:p-8">
+                  <h2 className="text-2xl font-bold">We’re here to help</h2>
+                  <p className="mt-3 text-sm leading-6 text-green-50">
+                    Our admission counsellors are available Monday to Saturday,
+                    9 AM to 7 PM. No fee. No pressure. Just practical guidance.
+                  </p>
+
+                  <div className="mt-6 space-y-5 text-sm">
+                    <div className="rounded-lg bg-white/10 p-4">
+                      <p className="mb-2 flex items-center gap-2 font-semibold">
+                        <Mail size={16} />
+                        Email Us
+                      </p>
+                      <p>hello@educonnect.in</p>
+                      <p>admissions@educonnect.in</p>
+                    </div>
+
+                    <div className="rounded-lg bg-white/10 p-4">
+                      <p className="mb-2 flex items-center gap-2 font-semibold">
+                        <Phone size={16} />
+                        Call Us
+                      </p>
+                      <p>+91 98765 43210</p>
+                      <p>Mon–Sat, 9 AM – 7 PM</p>
+                    </div>
+
+                    <div className="rounded-lg bg-white/10 p-4">
+                      <p className="mb-2 flex items-center gap-2 font-semibold">
+                        <MapPin size={16} />
+                        Visit Us
+                      </p>
+                      <p>Block A, Sector 63</p>
+                      <p>Noida, Uttar Pradesh 201301</p>
+                    </div>
+
+                    <div className="rounded-lg bg-white/10 p-4">
+                      <p className="mb-2 flex items-center gap-2 font-semibold">
+                        <MessageSquare size={16} />
+                        WhatsApp
+                      </p>
+                      <p>+91 98765 43210</p>
+                      <p>Quick replies within 1 hour</p>
+                    </div>
+                  </div>
+                </section>
+              </aside>
             </div>
           </div>
+        </section>
+      </main>
 
-          <div className="bg-green-600 p-6 rounded-xl mt-8">
-            <h3 className="font-semibold mb-2">
-              Are you a College or University?
-            </h3>
-            <p className="text-sm mb-4">
-              Join our network of 500+ partner institutions. We bring you qualified, verified student leads.
-            </p>
-            <button className="bg-white text-green-700 px-4 py-2 rounded-lg font-medium">
-              Partner With Us →
-            </button>
-          </div>
-        </div>
-      </div>
       <Divider />
     </>
-  )
-}
+  );
+};
 
-export default Contact
+export default Contact;

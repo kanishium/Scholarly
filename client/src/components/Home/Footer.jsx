@@ -1,5 +1,6 @@
 import React from 'react'
 import Divider from './Divider'
+import { NavLink } from 'react-router-dom'
 
 const Footer = () => {
   return (
@@ -48,7 +49,7 @@ const Footer = () => {
               key={step.id}
               className="bg-[#273449] rounded-2xl p-6 text-center hover:scale-105 transition"
             >
-              <div className="w-10 h-10 mx-auto mb-4 flex items-center justify-center bg-green-600 rounded-lg font-bold">
+              <div className="w-10 h-10 mx-auto mb-4 flex items-center justify-center bg-[#006948] rounded-lg font-bold">
                 {step.id}
               </div>
               <h3 className="font-semibold mb-2">{step.title}</h3>
@@ -77,13 +78,12 @@ const Footer = () => {
           <div>
             <h3 className="font-semibold mb-4">EXPLORE</h3>
             <ul className="space-y-2 text-gray-400 text-sm">
-              <li className="hover:text-white cursor-pointer">All Courses</li>
-              <li className="hover:text-white cursor-pointer">Universities</li>
-              <li className="hover:text-white cursor-pointer">Compare Colleges</li>
-              <li className="hover:text-white cursor-pointer">Admission Blog</li>
+              <li className="hover:text-white cursor-pointer"><NavLink to={"/courses"} >All Courses</NavLink></li>
+              <li className="hover:text-white cursor-pointer"><NavLink to={"/universities"} >Universities</NavLink></li>
+              <li className="hover:text-white cursor-pointer"><NavLink to={"/compare"} >Compare Colleges</NavLink></li>
+              <li className="hover:text-white cursor-pointer"><NavLink to={"/blog"} >Admission Blog</NavLink></li>
             </ul>
           </div>
-
           {/* Streams */}
           <div>
             <h3 className="font-semibold mb-4">STREAMS</h3>

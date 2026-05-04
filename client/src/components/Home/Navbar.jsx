@@ -53,7 +53,7 @@ const Navbar = () => {
         <Link
           to="/"
           onClick={() => setIsOpen(false)}
-          className="text-2xl font-black text-green-700"
+          className="text-2xl font-black text-[#006948]"
         >
           Scholarly
         </Link>
@@ -87,7 +87,7 @@ const Navbar = () => {
           ) : (
             <Link
               to="/login"
-              className="inline-flex items-center gap-2 rounded-lg bg-green-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#006948] px-4 py-2 text-sm font-bold text-white transition hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
             >
               <LogIn size={17} />
               Login
