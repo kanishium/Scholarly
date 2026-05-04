@@ -6,8 +6,8 @@ const FeatureColleges = () => {
 
     const colleges = [
         {
-            name: "VIT",
-            fullName: "VIT Vellore",
+            name: "KIT",
+            fullName: "KIT Vellore",
             location: "Vellore, Tamil Nadu",
             avg: "₹8.2 LPA",
             courses: "B.Tech · MBA · MCA",
@@ -16,8 +16,8 @@ const FeatureColleges = () => {
             reviews: "2.1k",
         },
         {
-            name: "SRM",
-            fullName: "SRM Institute of Technology",
+            name: "LRM",
+            fullName: "LRM Institute of Technology",
             location: "Chennai, Tamil Nadu",
             avg: "₹7.1 LPA",
             courses: "B.Tech · BCA · MBA",
@@ -26,8 +26,8 @@ const FeatureColleges = () => {
             reviews: "1.8k",
         },
         {
-            name: "Amity",
-            fullName: "Amity University Noida",
+            name: "Unity",
+            fullName: "Unity University Noida",
             location: "Noida, Uttar Pradesh",
             avg: "₹6.5 LPA",
             courses: "MBA · BBA · LLB",

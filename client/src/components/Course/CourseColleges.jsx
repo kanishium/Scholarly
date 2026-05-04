@@ -8,6 +8,8 @@ import {
   MapPin,
   Search,
   Star,
+  Check,
+  Scale,
 } from "lucide-react";
 
 const normalizeCourse = (value = "") =>
@@ -30,6 +32,7 @@ const formatCourseName = (value = "") => {
 
   return names[value] || value.toUpperCase();
 };
+
 function CourseColleges() {
   const { courseName } = useParams();
   const navigate = useNavigate();
@@ -37,6 +40,7 @@ function CourseColleges() {
   const [colleges, setColleges] = useState([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
+  const [selectedColleges, setSelectedColleges] = useState([]);
 
   const selectedCourse = formatCourseName(courseName);
 
@@ -70,6 +74,37 @@ function CourseColleges() {
       return hasCourse && matchesSearch;
     });
   }, [colleges, courseName, search]);
+
+  const handleSelectCollege = (college) => {
+    const alreadySelected = selectedColleges.some(
+      (item) => item._id === college._id
+    );
+
+    if (alreadySelected) {
+      setSelectedColleges((prev) =>
+        prev.filter((item) => item._id !== college._id)
+      );
+      return;
+    }
+
+    if (selectedColleges.length >= 2) {
+      alert("You can compare up to 2 colleges only.");
+      return;
+    }
+
+    setSelectedColleges((prev) => [...prev, college]);
+  };
+
+  const handleCompare = () => {
+    if (selectedColleges.length < 2) {
+      alert("Please select 2 colleges to compare.");
+      return;
+    }
+
+    navigate("/compare", {
+      state: { selectedColleges },
+    });
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-green-50 via-white to-gray-50 px-4 py-8 sm:px-6 lg:px-12">
@@ -117,6 +152,28 @@ function CourseColleges() {
           />
         </div>
 
+        {selectedColleges.length > 0 && (
+          <div className="mb-6 flex flex-col gap-3 rounded-lg border border-green-100 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm font-semibold text-gray-900">
+                {selectedColleges.length} college
+                {selectedColleges.length > 1 ? "s" : ""} selected for compare
+              </p>
+              <p className="text-xs text-gray-500">
+                Select up to 2 colleges offering {selectedCourse}
+              </p>
+            </div>
+
+            <button
+              onClick={handleCompare}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-green-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-green-700"
+            >
+              <Scale size={17} />
+              Compare Colleges
+            </button>
+          </div>
+        )}
+
         {loading ? (
           <div className="rounded-lg bg-white p-8 text-center text-gray-500 shadow-sm">
             Loading colleges...
@@ -129,10 +186,18 @@ function CourseColleges() {
                   normalizeCourse(course.name) === normalizeCourse(courseName)
               );
 
+              const isSelected = selectedColleges.some(
+                (item) => item._id === college._id
+              );
+
               return (
                 <div
                   key={college._id || college.short}
-                  className="rounded-lg border border-gray-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-green-200 hover:shadow-lg"
+                  className={`rounded-lg border bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg ${
+                    isSelected
+                      ? "border-green-500 ring-2 ring-green-100"
+                      : "border-gray-100 hover:border-green-200"
+                  }`}
                 >
                   <div className="mb-4 flex items-start justify-between gap-4">
                     <div>
@@ -204,14 +269,34 @@ function CourseColleges() {
                     </div>
                   </div>
 
-                  <button
-                    onClick={() =>
-                      navigate(`/college/${college.short}`, { state: college })
-                    }
-                    className="w-full rounded-lg bg-green-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-green-700"
-                  >
-                    View College Profile
-                  </button>
+                  <div className="flex gap-3">
+                    <button
+                      onClick={() =>
+                        navigate(`/college/${college.short}`, { state: college })
+                      }
+                      className="flex-1 rounded-lg bg-green-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-green-700"
+                    >
+                      View College Profile
+                    </button>
+
+                    <button
+                      onClick={() => handleSelectCollege(college)}
+                      className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition ${
+                        isSelected
+                          ? "border border-green-600 bg-green-600 text-white"
+                          : "border border-green-200 text-green-700 hover:bg-green-50"
+                      }`}
+                    >
+                      {isSelected ? (
+                        <>
+                          <Check size={16} />
+                          Selected
+                        </>
+                      ) : (
+                        "Compare"
+                      )}
+                    </button>
+                  </div>
                 </div>
               );
             })}
@@ -232,4 +317,5 @@ function CourseColleges() {
     </div>
   );
 }
-export default CourseColleges
+
+export default CourseColleges;
