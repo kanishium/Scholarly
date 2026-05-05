@@ -31,8 +31,21 @@ transporter.verify((error, success) => {
 });
 
 const app=express();
+
+
 const cors=require('cors')
 
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "http://localhost:3000",
+      "https://internship-web-app-mu.vercel.app",
+    ],
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true,
+  })
+);
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
