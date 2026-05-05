@@ -14,6 +14,16 @@ const transporter = nodemailer.createTransport({
     pass: process.env.EMAIL_PASS,
   },
 });
+
+// Verify transporter connection
+transporter.verify((error, success) => {
+  if (error) {
+    console.log("Email transporter error:", error);
+  } else {
+    console.log("Email transporter ready");
+  }
+});
+
 const app=express();
 const cors=require('cors')
 
@@ -88,8 +98,8 @@ app.post("/api/contact", async (req, res) => {
 
     res.status(200).json({ message: "Form submitted and emails sent successfully" });
   } catch (error) {
-    console.error("Contact email error:", error);
-    res.status(500).json({ message: "Failed to send email" });
+    console.error("Contact email error:", error.message);
+    res.status(500).json({ message: "Failed to send email", error: error.message });
   }
 });
 
