@@ -2,35 +2,25 @@ import React, { useState } from "react";
 import Navbar from "../components/Home/Navbar";
 import Divider from "../components/Home/Divider";
 import {
+  CheckCircle2,
   Mail,
   MapPin,
   MessageSquare,
   Phone,
   Send,
   ShieldCheck,
-  Users,
+  X,
+  XCircle,
 } from "lucide-react";
 
 const Contact = () => {
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const [popup, setPopup] = useState({
+    show: false,
+    type: "",
+    message: "",
+  });
 
-    try {
-      const res = await fetch(`${import.meta.env.VITE_BACKEND_URI}api/contact`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await res.json();
-      alert("Form Submitted Successfully");
-    } catch (error) {
-      console.error(error);
-      alert("Something went wrong");
-    }
-  };
+  const [submitting, setSubmitting] = useState(false);
 
   const [formData, setFormData] = useState({
     firstName: "",
@@ -41,6 +31,59 @@ const Contact = () => {
     city: "",
     message: "",
   });
+
+  const showPopup = (type, message) => {
+    setPopup({ show: true, type, message });
+
+    setTimeout(() => {
+      setPopup((prev) => ({ ...prev, show: false }));
+    }, 4000);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+
+    try {
+      const backendUrl = import.meta.env.VITE_BACKEND_URI?.replace(/\/$/, "");
+
+      const res = await fetch(`${backendUrl}/api/contact`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      let data = {};
+      try {
+        data = await res.json();
+      } catch {
+        data = {};
+      }
+
+      if (!res.ok) {
+        throw new Error(data.message || "Failed to submit the form");
+      }
+
+      showPopup("success", "Form submitted successfully.");
+
+      setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        course: "",
+        city: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error(error);
+      showPopup("error", error.message || "Failed to submit the form.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   const handleChange = (e) => {
     setFormData({
@@ -55,6 +98,43 @@ const Contact = () => {
   return (
     <>
       <Navbar />
+
+      {popup.show && (
+        <div className="fixed left-1/2 top-24 z-[200] w-[calc(100%-2rem)] max-w-md -translate-x-1/2">
+          <div
+            className={`flex items-start gap-3 rounded-xl border px-4 py-4 shadow-xl ${
+              popup.type === "success"
+                ? "border-green-200 bg-white text-green-700"
+                : "border-red-200 bg-white text-red-600"
+            }`}
+          >
+            <div className="shrink-0">
+              {popup.type === "success" ? (
+                <CheckCircle2 size={22} />
+              ) : (
+                <XCircle size={22} />
+              )}
+            </div>
+
+            <div className="flex-1">
+              <p className="text-sm font-bold">
+                {popup.type === "success"
+                  ? "Form Submitted"
+                  : "Failed To Submit"}
+              </p>
+              <p className="mt-1 text-sm">{popup.message}</p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setPopup({ show: false, type: "", message: "" })}
+              className="shrink-0 text-gray-400 hover:text-gray-600"
+            >
+              <X size={18} />
+            </button>
+          </div>
+        </div>
+      )}
 
       <main className="min-h-screen bg-gradient-to-b from-green-50 via-white to-gray-50">
         <section className="px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
@@ -232,10 +312,11 @@ const Contact = () => {
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-green-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-700"
+                      disabled={submitting}
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-green-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-green-400"
                     >
                       <Send size={17} />
-                      Send Message
+                      {submitting ? "Sending..." : "Send Message"}
                     </button>
 
                     <p className="text-xs leading-5 text-gray-500 sm:max-w-sm sm:text-right">
