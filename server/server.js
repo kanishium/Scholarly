@@ -31,29 +31,37 @@ transporter.verify((error, success) => {
 });
 
 const app=express();
-
-
 const cors=require('cors')
 
+// CORS configuration
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "http://localhost:3000",
-      "https://internship-web-app-mu.vercel.app",
-    ],
-    methods: ["GET", "POST", "PUT", "DELETE"],
+    origin: function (origin, callback) {
+      const allowedOrigins = [
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "https://internship-web-app-mu.vercel.app",
+      ];
+      
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     credentials: true,
+    allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
+
+app.use(express.json());
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB Connected "))
   .catch((err) => console.log(err));
-app.use(cors());
-app.use(express.json())
 
 app.get("/", (req, res) => {
   res.send("Backend is running");
