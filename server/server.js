@@ -120,13 +120,28 @@ app.post("/api/contact", async (req, res) => {
       `,
     };
 
-    await transporter.sendMail(adminMailOptions);
-    await transporter.sendMail(userMailOptions);
+    // Send emails asynchronously without waiting
+    transporter.sendMail(adminMailOptions, (err) => {
+      if (err) {
+        console.error("❌ Failed to send admin email:", err.message);
+      } else {
+        console.log("✅ Admin email sent successfully");
+      }
+    });
 
-    res.status(200).json({ message: "Form submitted and emails sent successfully" });
+    transporter.sendMail(userMailOptions, (err) => {
+      if (err) {
+        console.error("❌ Failed to send user email:", err.message);
+      } else {
+        console.log("✅ User email sent successfully");
+      }
+    });
+
+    // Return success immediately without waiting for email
+    res.status(200).json({ message: "Form submitted successfully" });
   } catch (error) {
-    console.error("Contact email error:", error.message);
-    res.status(500).json({ message: "Failed to send email", error: error.message });
+    console.error("Contact form error:", error.message);
+    res.status(500).json({ message: "Failed to process form", error: error.message });
   }
 });
 
